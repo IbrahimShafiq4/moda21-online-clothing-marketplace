@@ -1,0 +1,117 @@
+@import "./variables.scss";
+
+// ============= Color Classes ============= //
+.black-color {
+  color: $black;
+}
+
+.white-color {
+  color: $white;
+}
+
+.gray-light-color {
+  color: $gray-light;
+}
+
+.gray-medium-color {
+  color: $gray-medium;
+}
+
+.gray-border-color {
+  color: $gray-border;
+}
+
+.dark-color {
+  color: $dark;
+}
+
+.dark-medium-color {
+  color: $dark-medium;
+}
+
+// ============= Background Color Classes ============= //
+.bg-black {
+  background-color: $black;
+}
+
+.bg-white {
+  background-color: $white;
+}
+
+.bg-gray-light {
+  background-color: $gray-light;
+}
+
+.bg-gray-medium {
+  background-color: $gray-medium;
+}
+
+.bg-gray-border {
+  background-color: $gray-border;
+}
+
+.bg-dark {
+  background-color: $dark;
+}
+
+.bg-dark-medium {
+  background-color: $dark-medium;
+}
+
+// ============= Border Color Classes ============= //
+.border-black {
+  border-color: $black;
+}
+
+.border-white {
+  border-color: $white;
+}
+
+.border-gray-light {
+  border-color: $gray-light;
+}
+
+.border-gray-medium {
+  border-color: $gray-medium;
+}
+
+.border-gray-border {
+  border-color: $gray-border;
+}
+
+.border-dark {
+  border-color: $dark;
+}
+
+.border-dark-medium {
+  border-color: $dark-medium;
+}
+
+// ============= Placeholder Color Classes ============= //
+.placeholder-black::placeholder {
+  color: $black;
+}
+
+.placeholder-white::placeholder {
+  color: $white;
+}
+
+.placeholder-gray-light::placeholder {
+  color: $gray-light;
+}
+
+.placeholder-gray-medium::placeholder {
+  color: $gray-medium;
+}
+
+.placeholder-gray-border::placeholder {
+  color: $gray-border;
+}
+
+.placeholder-dark::placeholder {
+  color: $dark;
+}
+
+.placeholder-dark-medium::placeholder {
+  color: $dark-medium;
+}

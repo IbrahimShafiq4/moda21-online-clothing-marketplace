@@ -1,0 +1,40 @@
+// ============= Button Mixin ============= //
+@mixin button($primaryColor, $secondaryColor, $x-axis, $y-axis) {
+  background-color: $primaryColor;
+  color: $secondaryColor;
+  border: 1px solid transparent;
+  @include padding($y-axis, $x-axis);
+  cursor: pointer;
+  transition: all 0.3s linear;
+
+  &:hover {
+    background-color: $secondaryColor;
+    color: $primaryColor;
+    border: 1px solid $primaryColor;
+  }
+}
+
+// ============= Padding Mixin ============= //
+@mixin padding($y-axis, $x-axis) {
+  padding: $y-axis $x-axis;
+}
+
+
+// ============= Margin Mixin ============= //
+@mixin margin($y-axis, $x-axis) {
+  margin: $y-axis $x-axis;
+}
+
+// ============= Centering Mixin ============= //
+@mixin center-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// ============= Font Mixin ============= //
+@mixin font($size, $weight, $line-height) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+}

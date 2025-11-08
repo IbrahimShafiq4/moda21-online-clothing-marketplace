@@ -1,0 +1,54 @@
+<section class="my-8 py-8 flex flex-col gap-4">
+  <header class="flex flex-col gap-4">
+    <app-header [texts]="['xiv', 'collections', '25-26']" />
+    <div class="flex md:flex-row flex-col justify-between items-start">
+      <ul class="flex gap-5 self-end">
+        <li>
+          <button role="button" type="button" class="filtration-btn active-btn">(ALL)</button>
+        </li>
+        <li>
+          <button role="button" type="button" class="filtration-btn">Men</button>
+        </li>
+        <li>
+          <button role="button" type="button" class="filtration-btn">Women</button>
+        </li>
+        <li>
+          <button role="button" type="button" class="filtration-btn">KID</button>
+        </li>
+      </ul>
+      <div class="filtration flex gap-4 items-start">
+        <button role="button" type="button">Filter (+)</button>
+        <div class="">
+          <button role="button" type="button">Sorts (-)</button>
+          <p class="text-gray-600 my-1" role="button">Less to More</p>
+          <p class="text-gray-600" role="button">More to Less</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <article>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" [@cardAnimation]="displayedCards.length">
+      @for (card of cards; track $index) {
+      <app-card [card]="card" />
+      }
+    </div>
+
+    <!-- Show More/Less Button -->
+    @if (showMoreButtonVisible || showLessButtonVisible) {
+    <div class="flex justify-center mt-8">
+      <button (click)="toggleShowAll()"
+        class="show-more-btn flex items-center gap-2 px-6 py-3 border-2 border-gray-200 rounded-lg hover:border-gray-800 transition-all duration-300"
+        [class.bg-gray-50]="showAll">
+
+        @if (showAll) {
+        <span>Show Less</span>
+        <i class="fa-solid fa-chevron-up text-sm"></i>
+        } @else {
+        <span>Show More ({{cards.length - initialDisplayCount}} more)</span>
+        <i class="fa-solid fa-chevron-down text-sm"></i>
+        }
+      </button>
+    </div>
+    }
+  </article>
+</section>

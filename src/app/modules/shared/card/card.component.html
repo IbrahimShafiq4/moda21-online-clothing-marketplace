@@ -1,0 +1,15 @@
+<article class="w-fit flex gap-3 flex-col">
+  <figure>
+    <img [src]="card()?.img || '/assets/images/placeholder.png'" [alt]="card()?.title || 'product image'" />
+  </figure>
+
+  <div class="card-content">
+    <h4>{{ card()?.title }}</h4>
+    <div class="content flex justify-between items-center">
+      <p>{{ card()?.description }}</p>
+      <span class="price">
+        {{ card()?.price | currency:'USD':'symbol':'1.0-0' }}
+      </span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,8 @@
+@import './mixin.scss';
+@import './variables.scss';
+
+button {
+  &.primary {
+    @include button($black, $white, 20px, 10px);
+  }
+}

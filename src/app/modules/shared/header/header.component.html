@@ -1,0 +1,19 @@
+<header class="flex flex-col gap-4">
+  <h3>
+    @for (text of texts(); track $index; let last = $last) {
+    {{ text }}
+    @if (!last) {
+    <br />
+    }
+    }
+  </h3>
+  <p>
+    @for (text of subTexts(); track $index; let last = $last) {
+    {{ text }}
+    @if (!last) {
+    <br />
+    }
+    }
+  </p>
+
+</header>

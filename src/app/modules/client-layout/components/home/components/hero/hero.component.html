@@ -1,0 +1,55 @@
+<section class="flex flex-col items-start pt-7 h-screen">
+  <article class="flex items-start gap-5 flex-col">
+    <ul class="flex flex-col items-start">
+      <li>
+        <a>Men</a>
+      </li>
+      <li>
+        <a>Women</a>
+      </li>
+      <li>
+        <a>Kids</a>
+      </li>
+    </ul>
+    <div class="search main-bg gap-3 w-full flex items-center" #searchContainer (click)="onContainerClick()" [class.focused]="isFocused">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" class="text-right bg-transparent flex-grow" name="search_product" id="search_product"
+        placeholder="Search" (focus)="isFocused = true" (blur)="isFocused = false" />
+    </div>
+  </article>
+  <article class="mt-8 w-full">
+    <div class="flex h-full justify-between w-full gap-4">
+      <div class="l-cnt flex flex-col justify-between h-full">
+        <app-header [texts]="['new', 'collections']" [subTexts]="['summer', '2025']" />
+        <div class="shopping-btns flex gap-4">
+          <button class="main-bg justify-between flex items-center gap-3 w-full">
+            Go To Shop
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="carousel flex gap-3 items-center">
+            <div class="arrow-left arrow main-bg cursor-pointer" role="button" (click)="prevSlide()">
+              <i class="fa-solid fa-chevron-left" role="button"></i>
+            </div>
+            <div class="arrow-right arrow main-bg cursor-pointer" role="button" (click)="nextSlide()">
+              <i class="fa-solid fa-chevron-right" role="button"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="r-cnt relative overflow-hidden w-full">
+        <div class="carousel-wrapper" [style.width]="'calc(' + (100 / visibleSlides) + '% * ' + images.length + ')'">
+          <div class="carousel-container flex transition-transform duration-500 ease-in-out"
+            [style.transform]="'translateX(-' + (currentSlide * (100 / images.length)) + '%)'">
+            <div class="pic flex-shrink-0" [style.width]="'calc(100% / ' + images.length + ')'"
+              *ngFor="let image of images; let i = index">
+              <figure class="h-full">
+                <img [src]="image" [alt]="'Hero Image ' + (i + 1)" class="w-full h-full object-cover" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

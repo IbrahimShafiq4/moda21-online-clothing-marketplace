@@ -1,0 +1,9 @@
+@import './../../../../assets/abstracts/layout.scss';
+h3 {
+  font-size: 3rem;
+  font-weight: 900;
+  font-family: beatrice-bold, sans-serif;
+  line-height: 0.8;
+  color: rgba($color: $dark, $alpha: 0.6);
+  text-transform: uppercase;
+}

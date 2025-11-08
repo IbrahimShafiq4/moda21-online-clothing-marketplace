@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+@import "./assets/abstracts/layout.scss";
+
+// ================ FontFace Imports ================
+@font-face {
+  font-family: beatrice;
+  src: url("./assets/beatrice\ trial/BeatriceDeckTRIAL-Regular-BF64829e8e41476.otf")
+    format("opentype");
+}
+
+@font-face {
+  font-family: beatrice-bold;
+  font-weight: 700;
+  src: url("./assets/beatrice\ trial/BeatriceHeadlineTRIAL-Extrabold-BF64829e8c6ab67.otf")
+    format("opentype");
+}
+
+// ================ Body Styles ================
+body {
+  background-color: $gray-light;
+  background-image: url("./assets/images/global/noisy\ background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-blend-mode: multiply;
+  min-height: 100vh;
+  font-family: beatrice, sans-serif;
+}
+
+// ================ Global Classes ================
+.main-bg {
+  background-color: rgba($gray-light, 1);
+  background-image: url("./assets/images/global/noisy\ background.png");
+  background-repeat: repeat;
+  border: 1px solid rgba($dark, 0.05);
+  padding: 0.5rem;
+  border-radius: 5px;
+  background-blend-mode: exclusion;
+  color: rgba($dark, 0.8);
+
+  > * {
+    color: rgba($dark, 0.8);
+  }
+}
+
+* {
+  cursor: url("./assets/images/cursors/navigate.png") 10 10, auto;
+
+  button,
+  a,
+  input:hover,
+  select:hover,
+  textarea:hover,
+  .search:hover,
+  [role="button"]:hover,
+  .cursor-pointer:hover {
+    cursor: url("./assets/images/cursors/pointer.png") 10 10, pointer;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus,
+  .search.focused {
+    cursor: url("./assets/images/cursors/text.png") 10 10, pointer;
+  }
+}

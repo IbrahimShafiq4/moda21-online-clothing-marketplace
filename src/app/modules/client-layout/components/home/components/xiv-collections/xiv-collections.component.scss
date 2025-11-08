@@ -1,0 +1,11 @@
+@import "./../../../../../../../assets/abstracts/layout.scss";
+
+.filtration-btn {
+  color: rgba($color: $dark, $alpha: 0.7);
+  transition: 0.3s linear;
+
+  &.active-btn,
+  &:hover {
+    color: $dark;
+  }
+}

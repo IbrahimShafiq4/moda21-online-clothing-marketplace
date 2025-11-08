@@ -1,0 +1,79 @@
+// current-week-products.component.scss
+.carousel-wrapper {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-container {
+  height: 100%;
+  width: 100%;
+}
+
+.carousel-slide {
+  padding: 0 8px; // Add some spacing between cards
+  box-sizing: border-box;
+}
+
+.carousel-nav {
+  pointer-events: none; // Allow clicking through the container
+
+  button {
+    pointer-events: all; // But allow clicking on buttons
+  }
+}
+
+.arrow {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+
+  i {
+    color: #374151;
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    background-color: #374151;
+
+    i {
+      color: white;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    &:hover {
+      background-color: white;
+
+      i {
+        color: #374151;
+      }
+    }
+  }
+}
+
+.carousel-indicators {
+  button {
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-slide {
+    padding: 0 4px;
+  }
+
+  .carousel-nav {
+    .arrow {
+      padding: 2px;
+      transform: scale(0.8);
+    }
+  }
+}

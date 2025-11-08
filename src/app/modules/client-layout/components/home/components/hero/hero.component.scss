@@ -1,0 +1,114 @@
+@import "./../../../../../../../assets/abstracts/layout.scss";
+
+ul li a {
+  font-weight: 300;
+  font-size: 1.25rem;
+}
+
+.search {
+  gap: 6rem;
+
+  input {
+    border: none;
+    outline: none;
+    background-color: unset;
+    color: rgba($dark, 0.6);
+  }
+
+  input::placeholder {
+    color: rgba($dark, 0.6);
+  }
+
+  i {
+    color: rgba($dark, 0.6);
+  }
+}
+
+.shopping-btns {
+  width: calc(100% - 19.922px);
+}
+
+.arrow {
+  background-color: transparent;
+  border-radius: 0;
+  position: relative;
+  z-index: 2;
+
+  i {
+    color: rgba($dark, 0.6);
+    transition: 0.3s linear;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba($color: $dark-medium, $alpha: 0.4);
+    z-index: -1;
+    transition: 0.3s linear;
+  }
+
+  &.arrow-left {
+    &:before {
+      left: unset;
+      right: 0;
+    }
+  }
+
+  &:hover {
+    i {
+      color: $white;
+    }
+
+    &:before {
+      width: 100%;
+      background-color: rgba($color: $dark-medium, $alpha: 0.6);
+    }
+  }
+}
+
+.r-cnt {
+  width: 100%;
+  position: relative;
+}
+
+.carousel-wrapper {
+  height: 100%;
+  position: relative;
+}
+
+.carousel-container {
+  height: 100%;
+  width: 100%;
+}
+
+.pic {
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+figure {
+  width: 100%;
+  height: 100%;
+  border: 1px solid $gray-border;
+  margin: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.carousel-indicators {
+  z-index: 10;
+}
+
+.arrow-left:disabled,
+.arrow-right:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

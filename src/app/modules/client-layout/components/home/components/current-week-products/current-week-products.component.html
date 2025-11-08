@@ -1,0 +1,31 @@
+<section class="py-5 flex flex-col gap-6">
+  <nav class="flex justify-between items-center">
+    <app-header [texts]="['new', 'this week']"></app-header>
+    <a class="text-blue-950" role="button">See All</a>
+  </nav>
+
+  <div class="relative overflow-hidden">
+    <div
+      class="carousel-nav flex justify-between items-center absolute top-1/2 left-0 right-0 transform -translate-y-1/2 z-10 px-4">
+      <button class="arrow-left arrow main-bg cursor-pointer p-3 rounded-full shadow-lg" role="button"
+        (click)="prevSlide()" role="button">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="arrow-right arrow main-bg cursor-pointer p-3 rounded-full shadow-lg" role="button"
+        (click)="nextSlide()" role="button">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="carousel-wrapper" [style.width]="'calc(' + (100 / visibleSlides) + '% * ' + cards.length + ')'">
+      <div class="carousel-container flex transition-transform duration-500 ease-in-out gap-6"
+        [style.transform]="'translateX(-' + (currentSlide * slideWidth) + '%)'">
+        @for (card of cards; track $index) {
+        <div class="carousel-slide flex-shrink-0" [style.width]="'calc(100% / ' + cards.length + ')'">
+          <app-card [card]="card" />
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
